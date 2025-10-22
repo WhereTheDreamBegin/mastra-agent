@@ -1,0 +1,32 @@
+import { MDocument } from "@mastra/rag";
+
+const codeContent = `
+function processData(input: string) {
+  // Process the input
+  const result = transform(input);
+  return result;
+}
+
+function transform(data: string) {
+  return data.toUpperCase();
+}
+`;
+
+const codeDoc = new MDocument({
+  docs: [{ text: codeContent }],
+  type: "text",
+});
+
+const chunks = await codeDoc.chunk({
+  strategy: "recursive",
+  maxSize: 150,
+  overlap: 0,
+});
+
+
+console.log("Character Chunks:", chunks);
+
+console.log(
+  "Chunk Text:",
+  chunks.map((chunk:any) => chunk.text)
+);

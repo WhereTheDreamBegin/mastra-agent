@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@mastra/rag": "^1.3.1"
+  }
+}
